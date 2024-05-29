@@ -7,28 +7,34 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
+import project.controller.LoginControl;
+import project.controller.RegisterControl;
 
 
 public class MainView extends Stage {
     private final BorderPane root = new BorderPane();
+    private Scene scene = new Scene(root, 800, 600);
+    private VBox vbox = new VBox(10);
+    private HBox hbox = new HBox(10);
     public MainView(){
         super.setTitle("Welcome to the application!");
 
-        VBox vBox = new VBox(10);
-        vBox.setAlignment(javafx.geometry.Pos.CENTER);
+        this.vbox.setAlignment(javafx.geometry.Pos.CENTER);
         Label welcomeLabel = new Label("Welcome to the application!");
         Label loginFormLabel = new Label("If you are already a registered user, please proceed to the login form. If not, kindly register to create an account.");
 
-        final Button button1 = new Button("Login");
-        final  Button button2 = new Button("Register");
-        HBox hbox = new HBox(10, button1, button2);
+        Button buttonLogin = new Button("Login");
+        Button buttonRegister = new Button("Register");
+
+        buttonRegister.setOnAction(new RegisterControl(this));
+        buttonLogin.setOnAction(new LoginControl(this));
+        hbox.getChildren().addAll(buttonLogin, buttonRegister);
         hbox.setAlignment(javafx.geometry.Pos.CENTER);
 
 
-        vBox.getChildren().addAll(welcomeLabel,loginFormLabel,hbox);
-     //   this.root.setCenter(vBox);
-        this.setScene(new Scene(vBox, 800 , 500));
+        vbox.getChildren().addAll(welcomeLabel,loginFormLabel,hbox);
+        this.root.setCenter(vbox);
+        this.setScene(this.scene);
     }
 
 }
