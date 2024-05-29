@@ -33,8 +33,8 @@ public class LoginView extends Stage {
 
         Label passwordLb = new Label("Password:");
         passwordLb.setMinWidth(LABEL_MIN_WIDTH);
-        PasswordField passwordTf = new PasswordField();
-        passwordHb.getChildren().addAll(passwordLb, passwordTf);
+        PasswordField passwordPf = new PasswordField();
+        passwordHb.getChildren().addAll(passwordLb, passwordPf);
         passwordHb.setAlignment(javafx.geometry.Pos.CENTER);
         passwordHb.setSpacing(10);
 

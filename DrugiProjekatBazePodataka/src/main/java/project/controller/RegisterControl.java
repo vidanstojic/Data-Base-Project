@@ -2,15 +2,14 @@ package project.controller;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-import project.view.MainView;
+import project.view.WelcomeView;
 import project.view.RegistrationView;
 
 public class RegisterControl implements EventHandler<ActionEvent> {
-    private MainView mainView;
+    private WelcomeView mainView;
 
-    public RegisterControl(MainView mainView) {
+    public RegisterControl(WelcomeView mainView) {
         this.mainView = mainView;
     }
 

@@ -3,16 +3,15 @@ package project.controller;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.stage.Stage;
-import project.Main;
 import project.view.LoginView;
-import project.view.MainView;
+import project.view.WelcomeView;
 
 public class LoginControl implements EventHandler<ActionEvent> {
 
-    private MainView mainView;
+    private WelcomeView mainView;
 
 
-    public LoginControl(MainView mainView) {
+    public LoginControl(WelcomeView mainView) {
         this.mainView = mainView;
     }
 
