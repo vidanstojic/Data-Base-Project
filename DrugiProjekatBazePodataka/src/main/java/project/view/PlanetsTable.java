@@ -14,20 +14,14 @@ public class PlanetsTable extends TableView<Planeta> {
     public PlanetsTable(List<Planeta> values){
         super(FXCollections.observableArrayList(values));
 
-//        TableColumn<Planeta, Integer> tcPersonId = new TableColumn<>("ID");
-//        TableColumn<Planeta, String> tcFirstName = new TableColumn<>("First Name");
-//        TableColumn<Planeta, String> tcLastName = new TableColumn<>("Last Name");
-//        TableColumn<Planeta, LocalDate> tcDOB = new TableColumn<>("Date of Birth");
-//
-//        tcPersonId.setCellValueFactory(new PropertyValueFactory<>("personId"));
-//        tcFirstName.setCellValueFactory(new PropertyValueFactory<>("firstName"));
-//        tcLastName.setCellValueFactory(new PropertyValueFactory<>("lastName"));
-//        tcDOB.setCellValueFactory(new PropertyValueFactory<>("dateOfBirth"));
-//
-//        super.getColumns().add(tcPersonId);
-//        super.getColumns().add(tcFirstName);
-//        super.getColumns().add(tcLastName);
-//        super.getColumns().add(tcDOB);
+        TableColumn<Planeta, Integer> idPlanet = new TableColumn<>("ID planete");
+        TableColumn<Planeta, String> tcFirstName = new TableColumn<>("Name of planet");
+
+        idPlanet.setCellValueFactory(new PropertyValueFactory<>("idPlanete"));
+        tcFirstName.setCellValueFactory(new PropertyValueFactory<>("imePlanete"));
+
+        super.getColumns().add(idPlanet);
+        super.getColumns().add(tcFirstName);
 
     }
 }

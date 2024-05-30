@@ -116,19 +116,40 @@ public class JDBCUtils {
             throw new RuntimeException(e);
         }
     }
-    public static void dodajNastanjivog() {
-        String query = "SELECT imePlanete FROM Misije WHERE nastanjivaPlaneta = 1";
+    public static List<Planeta> dodajNastanjivog() {
+        List <Planeta> planetaList = new ArrayList<>();
+        String query = "SELECT * FROM Planete p JOIN Misije m WHERE m.nastanjivaPlaneta = 1 AND p.imePlanete = m.imePlanete";
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                String planeta = rs.getString("imePlanete");
-
-                System.out.println(planeta);
+                int flag = 0;
+                String planetaime = rs.getString("imePlanete");
+                for (Planeta p: planetaList) {
+                    if(planetaime.equals(p.getImePlanete())){
+                        flag = 1;
+                        break;
+                    }
+                }
+                if(flag == 1)
+                    continue;
+                int idPlanete = rs.getInt("idPlanete");
+                int udaljenost = rs.getInt("udaljenostOdNajblizeZvezde");
+                int najvisaTemp = rs.getInt("najviseZabelezenaTemp");
+                int najnizaTemp = rs.getInt("najnizeZabelezenaTemp");
+                int procenatKiseonika = rs.getInt("procenatKiseonika");
+                int procenatGasa = rs.getInt("procenatGasa");
+                int maxVisina = rs.getInt("maksimalnaVisina");
+                int brzinaOrbitiranja = rs.getInt("brzinaOrbitiranja");
+                String gasKojiJeRastvoriv = rs.getString("gasKojiJeRastvoriv");
+                Planeta planeta = new Planeta(idPlanete, udaljenost, najvisaTemp, najnizaTemp, procenatKiseonika,procenatGasa, maxVisina, brzinaOrbitiranja, planetaime, gasKojiJeRastvoriv);
+                planetaList.add(planeta);
+                System.out.println(planetaime);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        return planetaList;
     }
 }
 
