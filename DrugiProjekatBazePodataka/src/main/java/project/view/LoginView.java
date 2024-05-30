@@ -9,6 +9,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import project.controller.CheckUsersControl;
 
 public class LoginView extends Stage {
 
@@ -39,7 +40,7 @@ public class LoginView extends Stage {
         passwordHb.setSpacing(10);
 
         Button confirmBtn = new Button("Confirm");
-
+        confirmBtn.setOnAction(new CheckUsersControl(this,usernameTf, passwordPf));
 
 
 

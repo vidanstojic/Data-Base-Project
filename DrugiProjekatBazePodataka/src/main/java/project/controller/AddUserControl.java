@@ -2,6 +2,7 @@ package project.controller;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.scene.control.Alert;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -35,6 +36,19 @@ public class AddUserControl implements EventHandler<ActionEvent> {
         LocalDate dateOfBirthValue = dateOfBirth.getValue();
         String usernameStr = usernameTf.getText();
         String passwordStr = passwordPf.getText();
+        if(nameStr == null || surnameStr == null || dateOfBirthValue == null || usernameStr == null || passwordStr == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "All fields must be completed. Please fill out all required fields to proceed.");
+            alert.show();
+            return;
+        }
+        boolean checkAccounts = JDBCUtils.checkUsers(usernameStr, passwordStr, false);
+        System.out.println(checkAccounts);
+        if(checkAccounts) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "The chosen username is already taken. Please select a different username.");
+            alert.show();
+            return;
+        }
+
         JDBCUtils.insertIntoUser(nameStr, surnameStr,dateOfBirthValue, usernameStr, passwordStr);
 
         this.closedStage.close();

@@ -2,10 +2,7 @@ package project.model.utility;
 
 import lombok.Getter;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalDate;
 import java.util.Properties;
 
@@ -46,6 +43,47 @@ public class JDBCUtils {
             throw new RuntimeException(e);
         }
     }
+
+    public static boolean checkUsers(String username, String password, boolean fromLogin){
+
+        if(fromLogin){
+            String query = "SELECT COUNT(*) FROM registrovaniKorisnici WHERE usernameKorisnika = ? AND passwordKorisnika = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setString(1, username);
+                statement.setString(2, password);
+                try (ResultSet resultSet = statement.executeQuery()) {
+                    if (resultSet.next()) {
+                        int count = resultSet.getInt(1);
+                        return count > 0;
+                    }
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            return false;
+        }
+        else{
+            String query = "SELECT COUNT(*) FROM registrovaniKorisnici WHERE usernameKorisnika = ?";
+            try (PreparedStatement statement = connection.prepareStatement(query)) {
+                statement.setString(1, username);
+                try (ResultSet resultSet = statement.executeQuery()) {
+                    if (resultSet.next()) {
+                        int count = resultSet.getInt(1);
+                        return count > 0;
+                    }
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            return false;
+        }
+
+    }
+
+
+
+
 }
+
 
 

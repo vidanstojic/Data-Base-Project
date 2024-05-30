@@ -8,11 +8,11 @@ import project.view.WelcomeView;
 
 public class LoginControl implements EventHandler<ActionEvent> {
 
-    private WelcomeView mainView;
+    private WelcomeView welcomeView;
 
 
-    public LoginControl(WelcomeView mainView) {
-        this.mainView = mainView;
+    public LoginControl(WelcomeView welcomeView) {
+        this.welcomeView = welcomeView;
     }
 
 
@@ -20,6 +20,6 @@ public class LoginControl implements EventHandler<ActionEvent> {
     public void handle(ActionEvent actionEvent) {
         Stage stage = new LoginView();
         stage.show();
-        this.mainView.close();
+        this.welcomeView.close();
     }
 }
