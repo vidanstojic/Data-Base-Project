@@ -52,7 +52,7 @@ public class AddUserControl implements EventHandler<ActionEvent> {
         JDBCUtils.insertIntoUser(nameStr, surnameStr,dateOfBirthValue, usernameStr, passwordStr);
 
         this.closedStage.close();
-
+        JDBCUtils.addNastanjivFlag();
         Stage mainStage = new MainView();
         mainStage.show();
     }

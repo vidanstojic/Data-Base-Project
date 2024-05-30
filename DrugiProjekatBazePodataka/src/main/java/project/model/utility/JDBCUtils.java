@@ -88,40 +88,30 @@ public class JDBCUtils {
      *
      *
      * */
-    public static void addNastanjivFlag(){
+    public static void addNastanjivFlag() {
 
-//
-//        try {
-//            // 2. SQL upit za dobijanje temperature planete
-//            String sql = "SELECT p.temperatura " +
-//                    "FROM planeta p " +
-//                    "JOIN misija m ON p.naziv = m.naziv_planete " +
-//                    "WHERE m.id_misije = ?";
-//
-//            PreparedStatement preparedStatement = connection.prepareStatement(sql);
-//
-//            // 3. Izvršenje upita i dobijanje rezultata
-//            ResultSet resultSet = preparedStatement.executeQuery();
-//
-//            if (resultSet.next()) {
-//                int temperatura = resultSet.getInt("najnizeZabelezenaTemp");
-//
-//                // 4. Provera temperaturnog opsega
-//                if (temperatura > 200 && temperatura < 250) {
-//                    System.out.println("Temperatura je u željenom opsegu.");
-//                } else {
-//                    System.out.println("Temperatura nije u željenom opsegu.");
-//                }
-//            } else {
-//                System.out.println("Nije pronađena planeta za dati ID misije.");
-//            }
-//
-//            // 5. Zatvaranje resursa
-//            resultSet.close();
-//            preparedStatement.close();
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        }
+        String updateMisijeQuery =
+                "UPDATE Misije m " +
+                        "JOIN Planete p ON m.imePlanete = p.imePlanete " +
+                        "SET m.nastanjivaPlaneta = CASE " +
+                        "WHEN p.najnizeZabelezenaTemp BETWEEN 150 AND 250 " +
+                        "AND p.najviseZabelezenaTemp BETWEEN 250 AND 350 " +
+                        "AND p.udaljenostOdNajblizeZvezde BETWEEN 100 AND 200 " +
+                        "AND (p.najviseZabelezenaTemp - p.najnizeZabelezenaTemp) <= 120 " +
+                        "AND p.procenatKiseonika BETWEEN 15 AND 25 " +
+                        "AND (p.procenatKiseonika + p.procenatGasa) BETWEEN 90 AND 99 " +
+                        "AND p.maksimalnaVisina >= 1000 " +
+                        "AND p.brzinaOrbitiranja BETWEEN 25 AND 35 " +
+                        "THEN 1 " +
+                        "ELSE 0 " +
+                        "END";
+
+        try (PreparedStatement updateMisijeStmt = connection.prepareStatement(updateMisijeQuery)) {
+            int rowsAffected = updateMisijeStmt.executeUpdate();
+            System.out.println(rowsAffected + " row(s) updated.");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 
