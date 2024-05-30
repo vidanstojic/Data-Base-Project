@@ -1,16 +1,19 @@
 package project.model.utility;
 
 import lombok.Getter;
+import project.model.Planeta;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 @Getter
 
 public class JDBCUtils {
     public static Connection connection = null;
-
+    private final List<Planeta> naseljivePlanete = new ArrayList<>();
     public static void connect() {
         Properties properties = new Properties();
         properties.put("user", "root");
@@ -113,10 +116,20 @@ public class JDBCUtils {
             throw new RuntimeException(e);
         }
     }
+    public static void dodajNastanjivog() {
+        String query = "SELECT imePlanete FROM Misije WHERE nastanjivaPlaneta = 1";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                String planeta = rs.getString("imePlanete");
 
-
-
-
+                System.out.println(planeta);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
 

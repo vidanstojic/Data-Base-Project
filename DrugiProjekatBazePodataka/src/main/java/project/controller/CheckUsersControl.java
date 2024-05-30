@@ -32,6 +32,7 @@ public class CheckUsersControl implements EventHandler<ActionEvent> {
         }
         closedStage.close();
         JDBCUtils.addNastanjivFlag();
+        JDBCUtils.dodajNastanjivog();
         Stage stage = new MainView();
         stage.show();
 
