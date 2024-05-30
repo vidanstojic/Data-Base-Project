@@ -28,11 +28,12 @@ public class CheckUsersControl implements EventHandler<ActionEvent> {
         if(!correctAccount){
             Alert alert  = new Alert(Alert.AlertType.ERROR, "Wrong username or password.....Try again.");
             alert.show();
+            return;
         }
-        else{
-            closedStage.close();
-            Stage stage = new MainView();
-            stage.show();
-        }
+        closedStage.close();
+        JDBCUtils.addNastanjivFlag();
+        Stage stage = new MainView();
+        stage.show();
+
     }
 }

@@ -36,7 +36,7 @@ public class AddUserControl implements EventHandler<ActionEvent> {
         LocalDate dateOfBirthValue = dateOfBirth.getValue();
         String usernameStr = usernameTf.getText();
         String passwordStr = passwordPf.getText();
-        if(nameStr == null || surnameStr == null || dateOfBirthValue == null || usernameStr == null || passwordStr == null) {
+        if(nameStr.isEmpty() || surnameStr.isEmpty() || dateOfBirthValue == null || usernameStr.isEmpty() || passwordStr.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR, "All fields must be completed. Please fill out all required fields to proceed.");
             alert.show();
             return;
@@ -52,6 +52,7 @@ public class AddUserControl implements EventHandler<ActionEvent> {
         JDBCUtils.insertIntoUser(nameStr, surnameStr,dateOfBirthValue, usernameStr, passwordStr);
 
         this.closedStage.close();
+
         Stage mainStage = new MainView();
         mainStage.show();
     }

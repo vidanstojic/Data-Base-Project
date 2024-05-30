@@ -81,6 +81,50 @@ public class JDBCUtils {
     }
 
 
+    /**
+     *
+     * select department_id, avg(salary) from hr.employees
+     * join hr.departments using(department_id) where department_id between 59 and 101 group by department_id order by avg(salary) asc
+     *
+     *
+     * */
+    public static void addNastanjivFlag(){
+
+//
+//        try {
+//            // 2. SQL upit za dobijanje temperature planete
+//            String sql = "SELECT p.temperatura " +
+//                    "FROM planeta p " +
+//                    "JOIN misija m ON p.naziv = m.naziv_planete " +
+//                    "WHERE m.id_misije = ?";
+//
+//            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+//
+//            // 3. Izvršenje upita i dobijanje rezultata
+//            ResultSet resultSet = preparedStatement.executeQuery();
+//
+//            if (resultSet.next()) {
+//                int temperatura = resultSet.getInt("najnizeZabelezenaTemp");
+//
+//                // 4. Provera temperaturnog opsega
+//                if (temperatura > 200 && temperatura < 250) {
+//                    System.out.println("Temperatura je u željenom opsegu.");
+//                } else {
+//                    System.out.println("Temperatura nije u željenom opsegu.");
+//                }
+//            } else {
+//                System.out.println("Nije pronađena planeta za dati ID misije.");
+//            }
+//
+//            // 5. Zatvaranje resursa
+//            resultSet.close();
+//            preparedStatement.close();
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
+    }
+
+
 
 
 }
