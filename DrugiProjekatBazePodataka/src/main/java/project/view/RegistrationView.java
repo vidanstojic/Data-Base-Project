@@ -30,6 +30,8 @@ public class RegistrationView extends Stage {
         nameHb.setAlignment(javafx.geometry.Pos.CENTER);
         nameHb.setSpacing(10);
 
+
+
         Label surnameLb = new Label("Surname:");
         surnameLb.setMinWidth(LABEL_MIN_WIDTH);
         TextField surnameTf = new TextField();

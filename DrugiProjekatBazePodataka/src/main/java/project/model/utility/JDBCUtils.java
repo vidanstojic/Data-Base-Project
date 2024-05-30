@@ -1,11 +1,15 @@
 package project.model.utility;
 
+import lombok.Getter;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Properties;
+
+@Getter
 
 public class JDBCUtils {
     public static Connection connection = null;
