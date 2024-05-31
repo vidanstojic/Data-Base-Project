@@ -220,7 +220,18 @@ public class JDBCUtils {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        query = "INSERT INTO Stambeniobjekti st (st.zakupljen)" +
+        "VALUES (?)" + " HAVING st.idObjekta = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setInt(1, 1);
+            stmt.setInt(2, idStambeniObjekat);// Postavljanje argumenta u SQL upit
+            connection.commit();
 
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
