@@ -206,34 +206,42 @@ public class JDBCUtils {
         return putovanjeList;
     }
 
-    public static void insertBoughtObjects(int idStambeniObjekat, String usernameKorisnika){
-        String query = "INSERT INTO kupljeniobjekti (kupljeniObjekat, usernameKorisnika) " +
-                "VALUES (?, ?)";
+    public static void insertBoughtObjects(int idStambeniObjekat, String usernameKorisnika) {
+        String insertQuery = "INSERT INTO kupljeniobjekti (kupljeniObjekat, usernameKorisnika) VALUES (?, ?)";
+        String updateQuery = "UPDATE Stambeniobjekti SET zakupljen = ? WHERE idObjekta = ?";
         try {
-            PreparedStatement statement = connection.prepareStatement(query);
-            connection.setAutoCommit(false);
-            statement.setInt(1, idStambeniObjekat);
-            statement.setString(2, usernameKorisnika);
-            int rowsAffected = statement.executeUpdate();
-            System.out.println(rowsAffected + " row(s) inserted.");
-            connection.commit();
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        query = "INSERT INTO Stambeniobjekti st (st.zakupljen)" +
-        "VALUES (?)" + " HAVING st.idObjekta = ?";
-        try {
-            PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setInt(1, 1);
-            stmt.setInt(2, idStambeniObjekat);// Postavljanje argumenta u SQL upit
-            connection.commit();
+            connection.setAutoCommit(false); // Početak transakcije
 
+            // Priprema i izvršavanje upita za umetanje
+            PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
+            insertStatement.setInt(1, idStambeniObjekat);
+            insertStatement.setString(2, usernameKorisnika);
+            int rowsInserted = insertStatement.executeUpdate();
+            System.out.println(rowsInserted + " row(s) inserted into kupljeniobjekti.");
 
+            // Priprema i izvršavanje upita za ažuriranje
+            PreparedStatement updateStatement = connection.prepareStatement(updateQuery);
+            updateStatement.setInt(1, 1); // Postavljanje zakupljen na 1
+            updateStatement.setInt(2, idStambeniObjekat);
+            int rowsUpdated = updateStatement.executeUpdate();
+            System.out.println(rowsUpdated + " row(s) updated in Stambeniobjekti.");
+
+            connection.commit(); // Potvrda transakcije
         } catch (SQLException e) {
+            try {
+                connection.rollback(); // Poništavanje transakcije u slučaju greške
+            } catch (SQLException rollbackEx) {
+                throw new RuntimeException("Failed to rollback transaction", rollbackEx);
+            }
             throw new RuntimeException(e);
+        } finally {
+            try {
+                connection.setAutoCommit(true); // Vraćanje na automatski commit mod
+            } catch (SQLException ex) {
+                throw new RuntimeException("Failed to set auto-commit back to true", ex);
+            }
         }
     }
-
 }
 
 
