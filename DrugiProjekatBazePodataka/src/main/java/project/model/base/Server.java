@@ -1,5 +1,7 @@
 package project.model.base;
 
+import lombok.Getter;
+import lombok.Setter;
 import project.model.Planeta;
 import project.model.Putovanje;
 import project.model.StambeniObjekat;
@@ -9,13 +11,15 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-
+@Setter
+@Getter
 public class Server {
     public static final Server SERVER = new Server();
 
     private final List<Planeta> planets = new ArrayList<>();
     private final List<StambeniObjekat> objects = new ArrayList<>();
     private final List<Putovanje> travels = new ArrayList<>();
+    private String tempUsername;
 
     private Server() {
         this.setPlanets(JDBCUtils.dodajNastanjivog());

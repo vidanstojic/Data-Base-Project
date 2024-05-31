@@ -6,6 +6,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import project.model.base.Server;
 import project.model.utility.JDBCUtils;
 import project.view.MainView;
 
@@ -25,6 +26,7 @@ public class CheckUsersControl implements EventHandler<ActionEvent> {
         String usernameStr = usernameTf.getText();
         String passwordStr = passwordPf.getText();
         boolean correctAccount = JDBCUtils.checkUsers(usernameStr, passwordStr, true);
+        Server.SERVER.setTempUsername(usernameStr);
         if(!correctAccount){
             Alert alert  = new Alert(Alert.AlertType.ERROR, "Wrong username or password.....Try again.");
             alert.show();

@@ -1,6 +1,7 @@
 package project.view;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
@@ -8,6 +9,10 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import project.controller.BuyObjectControl;
+import project.controller.BuyTicketControl;
+import project.controller.OKControl;
+import project.model.Planeta;
 import project.model.Putovanje;
 import project.model.StambeniObjekat;
 import project.model.base.Server;
@@ -37,13 +42,27 @@ public class ObjectsView extends Stage {
         tablesBox.getChildren().addAll(objectTableView, travelTableView);
         tablesBox.setPadding(new Insets(10));
 
-        Button buyButton = new Button("Buy");
-        buyButton.setMaxWidth(Double.MAX_VALUE); // Make button width to fill available space
+        Button buyObject = new Button("Buy selected object");
+        Button buyTicket = new Button("Buy selected ticket");
+
+        buyObject.setOnAction(event -> {
+            StambeniObjekat selectedObject = objectTableView.getSelectionModel().getSelectedItem();
+            if (selectedObject != null) {
+                int idObject = selectedObject.getIdObjekta();
+                new BuyObjectControl(idObject).handle(event);
+            } else {
+                System.out.println("No planet selected.");
+            }
+        });
+
+
+        buyTicket.setOnAction(new BuyTicketControl());
+
 
         VBox vbox = new VBox(10); // Vertical box with 10px spacing
-        vbox.getChildren().addAll(tablesBox, buyButton);
+        vbox.getChildren().addAll(tablesBox, buyObject, buyTicket);
         vbox.setPadding(new Insets(10));
-
+        vbox.setAlignment(Pos.CENTER);
         root.setCenter(vbox);
 
         Scene scene = new Scene(root, 800, 600);

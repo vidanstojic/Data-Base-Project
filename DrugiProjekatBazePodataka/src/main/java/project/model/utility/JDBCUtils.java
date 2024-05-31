@@ -206,6 +206,23 @@ public class JDBCUtils {
         return putovanjeList;
     }
 
+    public static void insertBoughtObjects(int idStambeniObjekat, String usernameKorisnika){
+        String query = "INSERT INTO kupljeniobjekti (kupljeniObjekat, usernameKorisnika) " +
+                "VALUES (?, ?)";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            connection.setAutoCommit(false);
+            statement.setInt(1, idStambeniObjekat);
+            statement.setString(2, usernameKorisnika);
+            int rowsAffected = statement.executeUpdate();
+            System.out.println(rowsAffected + " row(s) inserted.");
+            connection.commit();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
 }
 
 
