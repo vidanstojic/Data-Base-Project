@@ -42,7 +42,17 @@ public class MainView extends Stage {
         filterField.setPromptText("Filter...");
         filterField.textProperty().addListener((observable, oldValue, newValue) -> filterTable(newValue));
 
-        okButton.setOnAction(new OKControl());
+        okButton.setOnAction(event -> {
+            Planeta selectedPlaneta = planetaTableView.getSelectionModel().getSelectedItem();
+            if (selectedPlaneta != null) {
+                String imePlanete = selectedPlaneta.getImePlanete();
+                new OKControl(imePlanete).handle(event);
+            } else {
+                System.out.println("No planet selected.");
+            }
+        });
+
+
         HBox topPanel = new HBox(10, filterField, cartButton, okButton);
         topPanel.setPadding(new Insets(10));
         root.setTop(topPanel);

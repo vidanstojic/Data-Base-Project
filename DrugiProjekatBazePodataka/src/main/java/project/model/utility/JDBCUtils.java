@@ -154,12 +154,15 @@ public class JDBCUtils {
         return planetaList;
     }
 
-    public static List<StambeniObjekat> addObjects(){
-        List <StambeniObjekat> objectList = new ArrayList<>();
-        String query = "SELECT * FROM Stambeniobjekti s JOIN Planete p WHERE p.imePlanete = s.imePlaneteLokacijeObjekta AND s.zakupljen = 0 ";
+    public static List<StambeniObjekat> addObjects(String imePlaneteArg){
+        List<StambeniObjekat> objectList = new ArrayList<>();
+        String query = "SELECT * FROM Stambeniobjekti s JOIN Planete p ON p.imePlanete = s.imePlaneteLokacijeObjekta WHERE p.imePlanete = ? AND s.zakupljen = 0";
+
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1, imePlaneteArg);  // Postavljanje argumenta u SQL upit
             ResultSet rs = stmt.executeQuery();
+
             while (rs.next()) {
                 int idObjekta = rs.getInt("idObjekta");
                 String adresaObjekta = rs.getString("adresaObjekta");
@@ -172,15 +175,20 @@ public class JDBCUtils {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
         return objectList;
     }
 
-    public static List<Putovanje> addTravel(){
-        List <Putovanje> putovanjeList = new ArrayList<>();
-        String query = "SELECT * FROM Putovanja pt JOIN Planete p WHERE p.imePlanete = pt.planetaPutovanja ";
+    public static List<Putovanje> addTravel(String imePlanete){
+        List<Putovanje> putovanjeList = new ArrayList<>();
+        System.out.println(imePlanete); // Debug output
+        String query = "SELECT * FROM Putovanja pt JOIN Planete p ON p.imePlanete = pt.planetaPutovanja WHERE p.imePlanete = ?";
+
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1, imePlanete); // Postavljanje argumenta u SQL upit
             ResultSet rs = stmt.executeQuery();
+
             while (rs.next()) {
                 int idPutovanja = rs.getInt("idPutovanja");
                 Time vremePolaska = rs.getTime("vremePolaska");

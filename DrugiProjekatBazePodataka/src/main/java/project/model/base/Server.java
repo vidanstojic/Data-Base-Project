@@ -1,7 +1,5 @@
 package project.model.base;
 
-import lombok.Getter;
-import lombok.Setter;
 import project.model.Planeta;
 import project.model.Putovanje;
 import project.model.StambeniObjekat;
@@ -21,8 +19,10 @@ public class Server {
 
     private Server() {
         this.setPlanets(JDBCUtils.dodajNastanjivog());
-        this.setObjects(JDBCUtils.addObjects());
-        this.setTravels(JDBCUtils.addTravel());
+    }
+    public void objectsAndTravels(String imePlanete){
+        this.setObjects(JDBCUtils.addObjects(imePlanete));
+        this.setTravels(JDBCUtils.addTravel(imePlanete));
     }
 
     public List<Planeta> getPlanets() {

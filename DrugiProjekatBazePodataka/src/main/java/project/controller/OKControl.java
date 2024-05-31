@@ -7,15 +7,16 @@ import project.view.ObjectsView;
 
 public class OKControl implements EventHandler<ActionEvent> {
 
-    public OKControl(){
-
+    private String imePlanete;
+    public OKControl(String imePlanete){
+        this.imePlanete = imePlanete;
     }
 
 
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        Stage stage = new ObjectsView();
+        Stage stage = new ObjectsView(imePlanete);
         stage.show();
     }
 }
