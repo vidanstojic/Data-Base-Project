@@ -144,7 +144,6 @@ public class JDBCUtils {
                 String gasKojiJeRastvoriv = rs.getString("gasKojiJeRastvoriv");
                 Planeta planeta = new Planeta(idPlanete, udaljenost, najvisaTemp, najnizaTemp, procenatKiseonika,procenatGasa, maxVisina, brzinaOrbitiranja, planetaime, gasKojiJeRastvoriv);
                 planetaList.add(planeta);
-                System.out.println(planetaime);
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
