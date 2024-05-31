@@ -1,27 +1,51 @@
 package project.model.base;
 
+import lombok.Getter;
+import lombok.Setter;
 import project.model.Planeta;
+import project.model.Putovanje;
+import project.model.StambeniObjekat;
 import project.model.utility.JDBCUtils;
 
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+
 public class Server {
     public static final Server SERVER = new Server();
 
-    private final List<Planeta> people = new ArrayList<>();
+    private final List<Planeta> planets = new ArrayList<>();
+    private final List<StambeniObjekat> objects = new ArrayList<>();
+    private final List<Putovanje> travels = new ArrayList<>();
 
     private Server() {
-        this.setPeople(JDBCUtils.dodajNastanjivog());
+        this.setPlanets(JDBCUtils.dodajNastanjivog());
+        this.setObjects(JDBCUtils.addObjects());
+        this.setTravels(JDBCUtils.addTravel());
     }
 
-    public List<Planeta> getPeople() {
-        return people;
+    public List<Planeta> getPlanets() {
+        return planets;
+    }
+    public List<StambeniObjekat> getObjects() {return objects;}
+
+    public List<Putovanje> getTravels() {
+        return travels;
     }
 
-    public void setPeople(Collection<Planeta> people) {
-        this.people.clear();
-        this.people.addAll(people);
+    public void setPlanets(Collection<Planeta> planets) {
+        this.planets.clear();
+        this.planets.addAll(planets);
+    }
+
+    public  void setObjects(Collection<StambeniObjekat> objects) {
+        this.objects.clear();
+        this.objects.addAll(objects);
+    }
+
+    public void setTravels(Collection<Putovanje> travels) {
+        this.travels.clear();
+        this.travels.addAll(travels);
     }
 }

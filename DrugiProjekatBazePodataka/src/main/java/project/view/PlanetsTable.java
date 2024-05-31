@@ -4,6 +4,7 @@ import javafx.collections.FXCollections;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import project.controller.MissionControl;
 import project.model.Planeta;
 
 import java.time.LocalDate;
@@ -19,6 +20,7 @@ public class PlanetsTable extends TableView<Planeta> {
 
         idPlanet.setCellValueFactory(new PropertyValueFactory<>("idPlanete"));
         tcFirstName.setCellValueFactory(new PropertyValueFactory<>("imePlanete"));
+        this.setOnMouseClicked(new MissionControl(this));
 
         super.getColumns().add(idPlanet);
         super.getColumns().add(tcFirstName);

@@ -11,12 +11,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import project.controller.OKControl;
 import project.model.Planeta;
 import project.model.base.Server;
 
 public class MainView extends Stage {
 
-    private final TableView<Planeta> planetaTableView = new PlanetsTable(Server.SERVER.getPeople());
+    private final TableView<Planeta> planetaTableView = new PlanetsTable(Server.SERVER.getPlanets());
     private BorderPane root = new BorderPane();
     private TextField filterField = new TextField();
     private Button cartButton = new Button("Cart");
@@ -41,6 +42,7 @@ public class MainView extends Stage {
         filterField.setPromptText("Filter...");
         filterField.textProperty().addListener((observable, oldValue, newValue) -> filterTable(newValue));
 
+        okButton.setOnAction(new OKControl());
         HBox topPanel = new HBox(10, filterField, cartButton, okButton);
         topPanel.setPadding(new Insets(10));
         root.setTop(topPanel);
@@ -48,7 +50,7 @@ public class MainView extends Stage {
 
     private void filterTable(String filter) {
         ObservableList<Planeta> filteredList = FXCollections.observableArrayList();
-        for (Planeta planeta : Server.SERVER.getPeople()) {
+        for (Planeta planeta : Server.SERVER.getPlanets()) {
             if (planeta.getImePlanete().toLowerCase().contains(filter.toLowerCase())) {
                 filteredList.add(planeta);
             }

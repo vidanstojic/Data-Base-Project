@@ -6,14 +6,15 @@ import lombok.Setter;
 @Getter @Setter
 public class StambeniObjekat {
 
-    private int idStambenogObjekta;
-    private String adresa;
-    private Boolean zakupljen;
-    private Planeta imePlaneteLokacijeObjekta;
+    private int idObjekta;
+    private String adresaObjekta;
+    private int zakupljen;
+    private String imePlaneteLokacijeObjekta;
 
-    public StambeniObjekat(int idStambenogObjekta, String adresa, Planeta imePlaneteLokacijeObjekta) {
-        this.idStambenogObjekta = idStambenogObjekta;
-        this.adresa = adresa;
+    public StambeniObjekat(int idStambenogObjekta, String adresa, int zakupljen,String imePlaneteLokacijeObjekta) {
+        this.idObjekta = idStambenogObjekta;
+        this.adresaObjekta = adresa;
+        this.zakupljen = zakupljen;
         this.imePlaneteLokacijeObjekta = imePlaneteLokacijeObjekta;
     }
 }

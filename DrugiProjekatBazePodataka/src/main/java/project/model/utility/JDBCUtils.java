@@ -2,9 +2,12 @@ package project.model.utility;
 
 import lombok.Getter;
 import project.model.Planeta;
+import project.model.Putovanje;
+import project.model.StambeniObjekat;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -150,6 +153,51 @@ public class JDBCUtils {
         }
         return planetaList;
     }
+
+    public static List<StambeniObjekat> addObjects(){
+        List <StambeniObjekat> objectList = new ArrayList<>();
+        String query = "SELECT * FROM Stambeniobjekti s JOIN Planete p WHERE p.imePlanete = s.imePlaneteLokacijeObjekta AND s.zakupljen = 0 ";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                int idObjekta = rs.getInt("idObjekta");
+                String adresaObjekta = rs.getString("adresaObjekta");
+                int zakupljen = rs.getInt("zakupljen");
+                String imePlaneteLokacijeObjekta = rs.getString("imePlaneteLokacijeObjekta");
+                StambeniObjekat stambeniObjekat = new StambeniObjekat(idObjekta, adresaObjekta, zakupljen, imePlaneteLokacijeObjekta);
+
+                objectList.add(stambeniObjekat);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return objectList;
+    }
+
+    public static List<Putovanje> addTravel(){
+        List <Putovanje> putovanjeList = new ArrayList<>();
+        String query = "SELECT * FROM Putovanja pt JOIN Planete p WHERE p.imePlanete = pt.planetaPutovanja ";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                int idPutovanja = rs.getInt("idPutovanja");
+                Time vremePolaska = rs.getTime("vremePolaska");
+                Time vremeStizanja = rs.getTime("vremeStizanja");
+                String prevoznoSredstvo = rs.getString("prevoznoSredstvo");
+                String planetaPutovanja = rs.getString("planetaPutovanja");
+                Putovanje putovanje = new Putovanje(idPutovanja, vremePolaska, vremeStizanja, prevoznoSredstvo, planetaPutovanja);
+
+                putovanjeList.add(putovanje);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return putovanjeList;
+    }
+
 }
 
 
