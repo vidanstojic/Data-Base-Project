@@ -71,9 +71,9 @@ public class MissionView extends Stage {
         this.planet = izvuciplanetu(imePlanete);
 
         while(cnt != 0) {
-            Planeta p = new Planeta(planet.getIdPlanete(), planet.getUdaljenostOdNajblizeZvezde(),planet.getNajviseZabelezenaTemp(),planet.getNajnizeZabelezenaTemp(), planet.getProcenatKiseonika(), planet.getProcenatGasa(), planet.getMaksimalnaVisina(), planet.getBrzinaOrbitiranja(), planet.getImePlanete(), planet.getGasKojiJeRastvoriv());
+            Planeta p = new Planeta(planet.getIdPlanete(), planet.getUdaljenostOdNajblizeZvezde(),planet.getNajviseZabelezenaTemp(),planet.getNajnizeZabelezenaTemp(), planet.getProcenatKiseonika(), planet.getProcenatGasa(), planet.getMaksimalnaVisina(), planet.getBrzinaOrbitiranja(), planet.getImePlanete(), planet.getGasKojiJeRastvoriv(), planet.getBrojUmrlih());
 
-            p.setIdMisije(indexMisija[counterForArrayMission]);
+            p.setImeMisije(JDBCUtils.getNameOfMission(indexMisija[counterForArrayMission]));
             counterForArrayMission++;
             planetsForTable.add(p);
 
@@ -89,7 +89,8 @@ public class MissionView extends Stage {
         TableColumn<Planeta, Integer> tcProcenatGasa = new TableColumn<>("Procenat gasa");
         TableColumn<Planeta, Integer> tcMaxHeight = new TableColumn<>("Maksimalna visina");
         TableColumn<Planeta, Integer> tcSpeed = new TableColumn<>("Brzina orbitiranja");
-        TableColumn<Planeta, Integer> tcMission = new TableColumn<>("Id misije");
+        TableColumn<Planeta, Integer> tcbrojUmrlih = new TableColumn<>("Broj umrlih");
+        TableColumn<Planeta, String> tcMission = new TableColumn<>("Ime misije");
 
         tcZvezda.setCellValueFactory(new PropertyValueFactory<>("udaljenostOdNajblizeZvezde"));
         tcTempMin.setCellValueFactory(new PropertyValueFactory<>("najnizeZabelezenaTemp"));
@@ -99,12 +100,13 @@ public class MissionView extends Stage {
         tcProcenatGasa.setCellValueFactory(new PropertyValueFactory<>("procenatGasa"));
         tcMaxHeight.setCellValueFactory(new PropertyValueFactory<>("maksimalnaVisina"));
         tcSpeed.setCellValueFactory(new PropertyValueFactory<>("brzinaOrbitiranja"));
-        tcMission.setCellValueFactory(new PropertyValueFactory<>("idMisije"));
+        tcbrojUmrlih.setCellValueFactory(new PropertyValueFactory<>("brojUmrlih"));
+        tcMission.setCellValueFactory(new PropertyValueFactory<>("imeMisije"));
 
 
 
         table.setItems(data);
-        table.getColumns().addAll(tcZvezda, tcTempMin, tcTempMax, tcO, tcGas, tcProcenatGasa, tcMaxHeight, tcSpeed, tcMission);
+        table.getColumns().addAll(tcZvezda, tcTempMin, tcTempMax, tcO, tcGas, tcProcenatGasa, tcMaxHeight, tcSpeed, tcbrojUmrlih,tcMission);
 
 
 

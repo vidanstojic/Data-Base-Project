@@ -99,6 +99,7 @@ public class JDBCUtils {
                         "AND (p.procenatKiseonika + p.procenatGasa) BETWEEN 90 AND 99 " +
                         "AND p.maksimalnaVisina >= 1000 " +
                         "AND p.brzinaOrbitiranja BETWEEN 25 AND 35 " +
+                        "AND p.brojUmrlih BETWEEN 0 AND 20 " +
                         "THEN 1 " +
                         "ELSE 0 " +
                         "END";
@@ -138,7 +139,8 @@ public class JDBCUtils {
                 int maxVisina = rs.getInt("maksimalnaVisina");
                 int brzinaOrbitiranja = rs.getInt("brzinaOrbitiranja");
                 String gasKojiJeRastvoriv = rs.getString("gasKojiJeRastvoriv");
-                Planeta planeta = new Planeta(idPlanete, udaljenost, najvisaTemp, najnizaTemp, procenatKiseonika,procenatGasa, maxVisina, brzinaOrbitiranja, planetaime, gasKojiJeRastvoriv);
+                int brojUmrlih = rs.getInt("brojUmrlih");
+                Planeta planeta = new Planeta(idPlanete, udaljenost, najvisaTemp, najnizaTemp, procenatKiseonika,procenatGasa, maxVisina, brzinaOrbitiranja, planetaime, gasKojiJeRastvoriv, brojUmrlih);
                 planetaList.add(planeta);
             }
         } catch (SQLException e) {
@@ -161,8 +163,9 @@ public class JDBCUtils {
                 int idMisije = rs.getInt("idMisije");
                 String imePlaneteStr = rs.getString("imePlanete");
                 int nastanjivaPlaneta = rs.getInt("nastanjivaPlaneta");
+                String imeMisije = rs.getString("imeMisije");
 
-                Misija misija = new Misija(idMisije, imePlaneteStr, nastanjivaPlaneta);
+                Misija misija = new Misija(idMisije, imePlaneteStr, nastanjivaPlaneta, imeMisije);
                 listaMisija.add(misija);
             }
         } catch (SQLException e) {
@@ -173,8 +176,23 @@ public class JDBCUtils {
         return listaMisija;
     }
 
+    public static String getNameOfMission(int idMisije){
+        String nameOfMission = "";
 
+        String query = "SELECT imeMisije FROM Misije WHERE idMisije = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setInt(1, idMisije);
+            ResultSet resultSet = stmt.executeQuery();
+            if (resultSet.next()) {
+                nameOfMission = resultSet.getString("imeMisije");
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
 
+        return nameOfMission;
+    }
 
 
 

@@ -14,13 +14,13 @@ public class Planeta {
     private int maksimalnaVisina;
     private int brzinaOrbitiranja;
     private Misija misijePlanete;
-    private int brojUmrlih;
     private String imePlanete;
     private Boolean nastanjiv;
     private String gasKojiJeRastvoriv;
+    private int brojUmrlih;
 
-    private int idMisije;
-    public Planeta(int idPlanete, int udaljenost, int najvisaTemp, int najnizaTemp, int procenatKiseonika, int procenatGasa, int maxVisina, int brzinaOrbitiranja, String imePlanete, String gasKojiJeRastvoriv) {
+    private String imeMisije;
+    public Planeta(int idPlanete, int udaljenost, int najvisaTemp, int najnizaTemp, int procenatKiseonika, int procenatGasa, int maxVisina, int brzinaOrbitiranja, String imePlanete, String gasKojiJeRastvoriv, int brojUmrlih) {
         this.idPlanete = idPlanete;
         this.udaljenostOdNajblizeZvezde = udaljenost;
         this.najviseZabelezenaTemp = najvisaTemp;
@@ -31,5 +31,6 @@ public class Planeta {
         this.brzinaOrbitiranja = brzinaOrbitiranja;
         this.imePlanete = imePlanete;
         this.gasKojiJeRastvoriv = gasKojiJeRastvoriv;
+        this.brojUmrlih = brojUmrlih;
     }
 }

@@ -11,6 +11,7 @@ public class Misija {
     private int idMisije;
     private String imePlanete;
     private int nastanjivaPlaneta;
+    private String imeMisije;
 
     public Misija(int idMisije) {
         this.idMisije = idMisije;
