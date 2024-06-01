@@ -273,16 +273,30 @@ public class JDBCUtils {
     }
 
     public static void insertBoughtTickets(int idTicket, String usernameKorisnika) {
-        String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket) VALUES (?, ?)";
+
+        int count = 0;
+        String query = "SELECT COUNT(*) FROM stanovniciplanete st WHERE st.userNameRegistrovanog = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1, usernameKorisnika);
+            ResultSet resultSet = stmt.executeQuery();
+            if (resultSet.next()) {
+                count = resultSet.getInt(1);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket, brojKupljenihKarata) VALUES (?, ?, ?)";
         try {
             connection.setAutoCommit(false); // Početak transakcije
-
+            count += 1;
             // Priprema i izvršavanje upita za umetanje
             PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
             insertStatement.setInt(1, idTicket);
             insertStatement.setString(2, usernameKorisnika);
+            insertStatement.setInt(3, count);
             int rowsInserted = insertStatement.executeUpdate();
-            System.out.println(rowsInserted + " row(s) inserted into kupljeniobjekti.");
+            System.out.println(rowsInserted + " row(s) inserted into kupljenekarte.");
 
 
             connection.commit(); // Potvrda transakcije
@@ -297,7 +311,24 @@ public class JDBCUtils {
 
 
     }
-
+    public static void insertResident(String name, String surname, String planet, String usernameRegister, int idObject){
+        String query = "INSERT INTO stanovniciplanete (imeStanovnika, prezimeStanovnika, imePlaneteNaKojojZivi, userNameRegistrovanog, idObjekta) " +
+                "VALUES (?, ?, ?, ?, ?)";
+        try {
+            PreparedStatement statement = connection.prepareStatement(query);
+            connection.setAutoCommit(false);
+            statement.setString(1, name);
+            statement.setString(2, surname);
+            statement.setString(3, planet);
+            statement.setString(4, usernameRegister);
+            statement.setInt(5, idObject);
+            int rowsAffected = statement.executeUpdate();
+            System.out.println(rowsAffected + " row(s) inserted.");
+            connection.commit();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 
 
