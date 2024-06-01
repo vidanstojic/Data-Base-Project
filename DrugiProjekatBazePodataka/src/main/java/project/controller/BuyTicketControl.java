@@ -8,14 +8,16 @@ import project.model.utility.JDBCUtils;
 public class BuyTicketControl  implements EventHandler<ActionEvent> {
 
     private int idTicket;
+    private int idObject;
 
-    public BuyTicketControl(int idTicket) {
+    public BuyTicketControl(int idTicket, int idObject) {
         this.idTicket = idTicket;
+        this.idObject = idObject;
     }
 
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        JDBCUtils.insertBoughtTickets(idTicket, Server.SERVER.getTempUsername());
+        JDBCUtils.insertBoughtTickets(idTicket, idObject, Server.SERVER.getTempUsername());
     }
 }

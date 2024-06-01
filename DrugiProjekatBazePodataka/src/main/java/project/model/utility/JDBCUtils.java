@@ -272,13 +272,15 @@ public class JDBCUtils {
         }
     }
 
-    public static void insertBoughtTickets(int idTicket, String usernameKorisnika) {
+    public static void insertBoughtTickets(int idTicket, int idObject, String usernameKorisnika) {
 
         int count = 0;
-        String query = "SELECT COUNT(*) FROM stanovniciplanete st WHERE st.userNameRegistrovanog = ?";
+        System.out.println("count: " + count);
+        //String query = "SELECT COUNT(*) FROM stanovniciplanete st WHERE st.idObjekta = idObjekta";
+        String query = "SELECT COUNT(idStanovnika) FROM stanovniciplanete st WHERE st.idObjekta = ?";
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setString(1, usernameKorisnika);
+            stmt.setInt(1, idObject);
             ResultSet resultSet = stmt.executeQuery();
             if (resultSet.next()) {
                 count = resultSet.getInt(1);

@@ -32,6 +32,7 @@ public class ObjectsView extends Stage {
     private List<Putovanje> travels;
     private TableView<StambeniObjekat> objectTableView;
     private final TableView<Putovanje> travelTableView;
+    private int idObject;
 
     public ObjectsView(String imeplanete) {
         this.setTitle("Objects and Travels Overview");
@@ -52,7 +53,7 @@ public class ObjectsView extends Stage {
         buyObject.setOnAction(event -> {
             StambeniObjekat selectedObject = objectTableView.getSelectionModel().getSelectedItem();
             if (selectedObject != null) {
-                int idObject = selectedObject.getIdObjekta();
+                idObject = selectedObject.getIdObjekta();
                 new BuyObjectControl(idObject, selectedObject.getImePlaneteLokacijeObjekta()).handle(event);
 
                 objects = JDBCUtils.addObjects(imeplanete);
@@ -68,7 +69,7 @@ public class ObjectsView extends Stage {
           Putovanje selectedItem = travelTableView.getSelectionModel().getSelectedItem();
             if (selectedItem != null) {
                 int idTicket = selectedItem.getIdPutovanja();
-                new BuyTicketControl(idTicket).handle(event);
+                new BuyTicketControl(idTicket, idObject).handle(event);
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Bought ticket(s)");
                 alert.setHeaderText("You bought tickets for all passengers");
