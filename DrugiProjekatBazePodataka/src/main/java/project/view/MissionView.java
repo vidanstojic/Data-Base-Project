@@ -118,16 +118,6 @@ public class MissionView extends Stage {
 
 }
 
-/**
- * 1. Prebaciti sve podatke u vezi planete u tabelu misija umesto da budu u tabeli Planeta.Ispraviti Jdbc na svakom mestu gde se uzimaju ti podaci.
- * 2. Dodati id misija prilikom ispisivanja podataka u vezi planete.
- *      2.1. Napraviti da se MissionView salje lista podataka za tu konkretnu planetu.
- *
- *
- *
- *
- * */
-
 
 
 
