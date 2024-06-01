@@ -4,7 +4,9 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -21,6 +23,7 @@ import project.model.utility.JDBCUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class ObjectsView extends Stage {
 
@@ -50,7 +53,7 @@ public class ObjectsView extends Stage {
             StambeniObjekat selectedObject = objectTableView.getSelectionModel().getSelectedItem();
             if (selectedObject != null) {
                 int idObject = selectedObject.getIdObjekta();
-                new BuyObjectControl(idObject).handle(event);
+                new BuyObjectControl(idObject, selectedObject.getImePlaneteLokacijeObjekta()).handle(event);
 
                 objects = JDBCUtils.addObjects(imeplanete);
                 objectTableView.setItems(FXCollections.observableArrayList(objects));
@@ -66,7 +69,10 @@ public class ObjectsView extends Stage {
             if (selectedItem != null) {
                 int idTicket = selectedItem.getIdPutovanja();
                 new BuyTicketControl(idTicket).handle(event);
-
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Bought ticket(s)");
+                alert.setHeaderText("You bought tickets for all passengers");
+                alert.show();
             } else {
                 System.out.println("No ticket selected.");
             }
