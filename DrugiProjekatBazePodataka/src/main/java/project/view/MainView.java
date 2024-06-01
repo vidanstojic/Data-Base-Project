@@ -11,6 +11,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import project.controller.CartControl;
 import project.controller.OKControl;
 import project.model.Planeta;
 import project.model.base.Server;
@@ -51,6 +52,8 @@ public class MainView extends Stage {
                 System.out.println("No planet selected.");
             }
         });
+
+        cartButton.setOnAction(new CartControl());
 
 
         HBox topPanel = new HBox(10, filterField, cartButton, okButton);
