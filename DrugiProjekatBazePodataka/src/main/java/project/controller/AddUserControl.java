@@ -44,7 +44,7 @@ public class AddUserControl implements EventHandler<ActionEvent> {
         boolean checkAccounts = JDBCUtils.checkUsers(usernameStr, passwordStr, false);
         System.out.println(checkAccounts);
         if(checkAccounts) {
-            Alert alert = new Alert(Alert.AlertType.ERROR, "The chosen username is already taken. Please select a different username.");
+            Alert alert = new Alert(Alert.AlertType.ERROR, "The chosen usernameKorisnikaTicket is already taken. Please select a different usernameKorisnikaTicket.");
             alert.show();
             return;
         }

@@ -1,14 +1,10 @@
 package project.model.utility;
 
 import lombok.Getter;
-import project.model.Misija;
-import project.model.Planeta;
-import project.model.Putovanje;
-import project.model.StambeniObjekat;
+import project.model.*;
 
 import java.sql.*;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
@@ -114,7 +110,7 @@ public class JDBCUtils {
             throw new RuntimeException(e);
         }
     }
-    public static List<Planeta> dodajNastanjivog() {
+    public static List<Planeta> addPlanets() {
         List <Planeta> planetaList = new ArrayList<>();
         String query = "SELECT * FROM Planete p JOIN Misije m WHERE m.nastanjivaPlaneta = 1 AND p.imePlanete = m.imePlanete";
         try {
@@ -271,7 +267,7 @@ public class JDBCUtils {
             }
         }
     }
-
+    
     public static void insertBoughtTickets(int idTicket, int idObject, String usernameKorisnika) {
 
         int count = 0;
@@ -288,29 +284,68 @@ public class JDBCUtils {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+
         String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket, brojKupljenihKarata) VALUES (?, ?, ?)";
         try {
-            connection.setAutoCommit(false); // Početak transakcije
+            connection.setAutoCommit(false);
             count += 1;
-            // Priprema i izvršavanje upita za umetanje
             PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
             insertStatement.setInt(1, idTicket);
             insertStatement.setString(2, usernameKorisnika);
             insertStatement.setInt(3, count);
             int rowsInserted = insertStatement.executeUpdate();
             System.out.println(rowsInserted + " row(s) inserted into kupljenekarte.");
-
-
-            connection.commit(); // Potvrda transakcije
+            System.out.println(count);
+            connection.commit();
         } catch (SQLException e) {
             try {
-                connection.rollback(); // Poništavanje transakcije u slučaju greške
+                connection.rollback();
             } catch (SQLException rollbackEx) {
                 throw new RuntimeException("Failed to rollback transaction", rollbackEx);
             }
             throw new RuntimeException(e);
         }
 
+    }
+
+    public static List<KupljeniObjekti> addBoughtObjects() {
+        List <KupljeniObjekti> boughtObjects = new ArrayList<>();
+        String query = "SELECT * FROM Registrovanikorisnici r JOIN Kupljeniobjekti k WHERE r.usernameKorisnika = k.usernameKorisnika";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+
+                int kupljeniObjekatId = rs.getInt("kupljeniObjekat");
+                String usernameKorisnika = rs.getString("usernameKorisnika");
+
+                KupljeniObjekti kupljeniObjekat = new KupljeniObjekti(kupljeniObjekatId, usernameKorisnika);
+                boughtObjects.add(kupljeniObjekat);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return boughtObjects;
+    }
+    public static List<KupljeneKarte> addBoughtTickets() {
+        List<KupljeneKarte> boughtTickets = new ArrayList<>();
+        String query = "SELECT * FROM Registrovanikorisnici r JOIN Kupljenekarte k WHERE r.usernameKorisnika = k.usernameKorisnikaTicket";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+
+                int ticketId = rs.getInt("idPutovanja");
+                String usernameKorisnika = rs.getString("usernameKorisnikaTicket");
+                int kupljeneKarte = rs.getInt("brojKupljenihKarata");
+
+                KupljeneKarte kupljeneKarteIns = new KupljeneKarte(ticketId, usernameKorisnika, kupljeneKarte);
+                boughtTickets.add(kupljeneKarteIns);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return boughtTickets;
 
     }
     public static void insertResident(String name, String surname, String planet, String usernameRegister, int idObject){

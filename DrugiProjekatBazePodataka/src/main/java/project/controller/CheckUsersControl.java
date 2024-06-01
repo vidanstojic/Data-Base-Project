@@ -28,13 +28,13 @@ public class CheckUsersControl implements EventHandler<ActionEvent> {
         boolean correctAccount = JDBCUtils.checkUsers(usernameStr, passwordStr, true);
         Server.SERVER.setTempUsername(usernameStr);
         if(!correctAccount){
-            Alert alert  = new Alert(Alert.AlertType.ERROR, "Wrong username or password.....Try again.");
+            Alert alert  = new Alert(Alert.AlertType.ERROR, "Wrong usernameKorisnikaTicket or password.....Try again.");
             alert.show();
             return;
         }
         closedStage.close();
         JDBCUtils.addNastanjivFlag();
-        JDBCUtils.dodajNastanjivog();
+        JDBCUtils.addPlanets();
         Stage stage = new MainView();
         stage.show();
 
