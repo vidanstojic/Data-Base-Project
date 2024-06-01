@@ -46,14 +46,3 @@ public class BuyObjectControl  implements EventHandler<ActionEvent> {
 //        }
     }
 }
-/**
- *  1. Izlazeci prozori za stanovnike koje registrovani korisnik vodi sa sobom na put.Ovo je potrebno dodati prilikom kliktanja na dugme
- *  Buy selected object.Takodje kada korisnik navede ko ide sa njim, tog saputnika je potrebno posebno insertovati u bazu stanovnika.Pokriti i slucaj za karte korisnika i
- *  njegovih saputnika.U bazi stanovnika cuvati idRegKorisnika, idObjekta, idPlanete, ime i prezime saputnika
- *  2. Dodati kupljene objekte i kupljene karte u cart.Ovde je potrebno vezati te tabele za id korisnika, kako bi se prikazale kupljene stvari specificno za tog
- *  korisnika koji je ulogovan.
- *  3. Dodati instance za ljude koji su preminuli(bestelesni). ------> ZAJEDNO
- *  4. Proci kroz specifikaciju i testirati ceo program.Pogledati jos jednom sve nedoumice koje smo imali.Proveriti da li je sve
- *  radjeno kroz sql upite.
- *
- * */

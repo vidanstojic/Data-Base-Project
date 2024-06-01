@@ -18,8 +18,8 @@ public class BoughtTicketsTable extends TableView<KupljeneKarte> {
         TableColumn<KupljeneKarte, Integer> tcBrojKupljenihKarata = new TableColumn<>("Number of tickets");
 
 
-        tcidBoughtTicket.setCellValueFactory(new PropertyValueFactory<>("idKupljenogObjekta"));
-        tcUsername.setCellValueFactory(new PropertyValueFactory<>("usernameKorisnika"));
+        tcidBoughtTicket.setCellValueFactory(new PropertyValueFactory<>("idPutovanja"));
+        tcUsername.setCellValueFactory(new PropertyValueFactory<>("usernameKorisnikaTicket"));
         tcBrojKupljenihKarata.setCellValueFactory(new PropertyValueFactory<>("brojKupljenihKarata"));
 
 
