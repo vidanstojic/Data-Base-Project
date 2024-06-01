@@ -1,5 +1,6 @@
 package project.view;
 
+import javafx.collections.FXCollections;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
@@ -7,15 +8,18 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import project.model.KupljeneKarte;
+import project.model.KupljeniObjekti;
 import project.model.base.Server;
+import project.model.utility.JDBCUtils;
 
 public class CartView extends Stage {
 
 
     private BorderPane root = new BorderPane();
     private Scene scene = new Scene(root, 600, 400);
-    private TableView boughtObjectsTable = new BoughtObjectsTable(Server.SERVER.getBoughtObjects());
-    private TableView boughtTicketsTable = new BoughtTicketsTable(Server.SERVER.getBoughtTickets());
+    private TableView<KupljeniObjekti> boughtObjectsTable = new BoughtObjectsTable(Server.SERVER.getBoughtObjects());
+    private TableView<KupljeneKarte> boughtTicketsTable = new BoughtTicketsTable(Server.SERVER.getBoughtTickets());
 
     public CartView() {
 
@@ -40,6 +44,10 @@ public class CartView extends Stage {
     }
 
     public void refreshTable() {
+
+
+        boughtObjectsTable.setItems(FXCollections.observableArrayList(JDBCUtils.addBoughtObjects()));
+        boughtTicketsTable.setItems(FXCollections.observableArrayList(JDBCUtils.addBoughtTickets()));
         boughtObjectsTable.refresh();
         boughtTicketsTable.refresh();
     }

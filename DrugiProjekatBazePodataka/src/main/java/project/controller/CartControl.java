@@ -12,7 +12,8 @@ public class CartControl implements EventHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent actionEvent) {
         CartView stage = new CartView();
-        stage.show();
         stage.refreshTable();
+        stage.show();
+
     }
 }
