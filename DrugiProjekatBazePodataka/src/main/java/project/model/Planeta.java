@@ -19,6 +19,7 @@ public class Planeta {
     private Boolean nastanjiv;
     private String gasKojiJeRastvoriv;
 
+    private int idMisije;
     public Planeta(int idPlanete, int udaljenost, int najvisaTemp, int najnizaTemp, int procenatKiseonika, int procenatGasa, int maxVisina, int brzinaOrbitiranja, String imePlanete, String gasKojiJeRastvoriv) {
         this.idPlanete = idPlanete;
         this.udaljenostOdNajblizeZvezde = udaljenost;

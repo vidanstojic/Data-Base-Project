@@ -1,5 +1,6 @@
 package project.view;
 
+import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -26,7 +27,7 @@ public class ObjectsView extends Stage {
     private BorderPane root = new BorderPane();
     private List<StambeniObjekat> objects;
     private List<Putovanje> travels;
-    private final TableView<StambeniObjekat> objectTableView;
+    private TableView<StambeniObjekat> objectTableView;
     private final TableView<Putovanje> travelTableView;
 
     public ObjectsView(String imeplanete) {
@@ -50,13 +51,26 @@ public class ObjectsView extends Stage {
             if (selectedObject != null) {
                 int idObject = selectedObject.getIdObjekta();
                 new BuyObjectControl(idObject).handle(event);
+
+                objects = JDBCUtils.addObjects(imeplanete);
+                objectTableView.setItems(FXCollections.observableArrayList(objects));
+
             } else {
-                System.out.println("No planet selected.");
+                System.out.println("No object selected.");
             }
         });
 
 
-        buyTicket.setOnAction(new BuyTicketControl());
+        buyTicket.setOnAction(event -> {
+          Putovanje selectedItem = travelTableView.getSelectionModel().getSelectedItem();
+            if (selectedItem != null) {
+                int idTicket = selectedItem.getIdPutovanja();
+                new BuyTicketControl(idTicket).handle(event);
+
+            } else {
+                System.out.println("No ticket selected.");
+            }
+        });
 
 
         VBox vbox = new VBox(10); // Vertical box with 10px spacing

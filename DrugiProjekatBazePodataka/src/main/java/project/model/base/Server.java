@@ -21,6 +21,7 @@ public class Server {
     private final List<Putovanje> travels = new ArrayList<>();
     private String tempUsername;
 
+
     private Server() {
         this.setPlanets(JDBCUtils.dodajNastanjivog());
     }

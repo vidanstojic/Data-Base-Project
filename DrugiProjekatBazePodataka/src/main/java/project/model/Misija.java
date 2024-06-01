@@ -1,20 +1,20 @@
 package project.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter @Setter
+@AllArgsConstructor
 public class Misija {
 
     private int idMisije;
-    private Planeta imePlanete;
+    private String imePlanete;
+    private int nastanjivaPlaneta;
 
     public Misija(int idMisije) {
         this.idMisije = idMisije;
     }
 
-    public Misija(int idMisije, Planeta imePlanete) {
-        this.idMisije = idMisije;
-        this.imePlanete = imePlanete;
-    }
+
 }

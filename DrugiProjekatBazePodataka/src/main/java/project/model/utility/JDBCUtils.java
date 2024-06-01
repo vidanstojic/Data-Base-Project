@@ -1,6 +1,7 @@
 package project.model.utility;
 
 import lombok.Getter;
+import project.model.Misija;
 import project.model.Planeta;
 import project.model.Putovanje;
 import project.model.StambeniObjekat;
@@ -87,13 +88,7 @@ public class JDBCUtils {
     }
 
 
-    /**
-     *
-     * select department_id, avg(salary) from hr.employees
-     * join hr.departments using(department_id) where department_id between 59 and 101 group by department_id order by avg(salary) asc
-     *
-     *
-     * */
+
     public static void addNastanjivFlag() {
 
         String updateMisijeQuery =
@@ -128,6 +123,7 @@ public class JDBCUtils {
             while (rs.next()) {
                 int flag = 0;
                 String planetaime = rs.getString("imePlanete");
+
                 for (Planeta p: planetaList) {
                     if(planetaime.equals(p.getImePlanete())){
                         flag = 1;
@@ -136,6 +132,7 @@ public class JDBCUtils {
                 }
                 if(flag == 1)
                     continue;
+
                 int idPlanete = rs.getInt("idPlanete");
                 int udaljenost = rs.getInt("udaljenostOdNajblizeZvezde");
                 int najvisaTemp = rs.getInt("najviseZabelezenaTemp");
@@ -153,6 +150,38 @@ public class JDBCUtils {
         }
         return planetaList;
     }
+
+    public static List<Misija> dodajmisije(String imePlanete){
+        List <Misija> listaMisija = new ArrayList<>();
+        String query = "SELECT * FROM Misije WHERE imePlanete = ?    ";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1, imePlanete);
+
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+
+                int idMisije = rs.getInt("idMisije");
+                String imePlaneteStr = rs.getString("imePlanete");
+                int nastanjivaPlaneta = rs.getInt("nastanjivaPlaneta");
+
+                Misija misija = new Misija(idMisije, imePlaneteStr, nastanjivaPlaneta);
+                listaMisija.add(misija);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        return listaMisija;
+    }
+
+
+
+
+
+
 
     public static List<StambeniObjekat> addObjects(String imePlaneteArg){
         List<StambeniObjekat> objectList = new ArrayList<>();
@@ -242,6 +271,43 @@ public class JDBCUtils {
             }
         }
     }
+
+    public static void insertBoughtTickets(int idTicket, String usernameKorisnika) {
+        String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket) VALUES (?, ?)";
+        try {
+            connection.setAutoCommit(false); // Početak transakcije
+
+            // Priprema i izvršavanje upita za umetanje
+            PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
+            insertStatement.setInt(1, idTicket);
+            insertStatement.setString(2, usernameKorisnika);
+            int rowsInserted = insertStatement.executeUpdate();
+            System.out.println(rowsInserted + " row(s) inserted into kupljeniobjekti.");
+
+
+            connection.commit(); // Potvrda transakcije
+        } catch (SQLException e) {
+            try {
+                connection.rollback(); // Poništavanje transakcije u slučaju greške
+            } catch (SQLException rollbackEx) {
+                throw new RuntimeException("Failed to rollback transaction", rollbackEx);
+            }
+            throw new RuntimeException(e);
+        }
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

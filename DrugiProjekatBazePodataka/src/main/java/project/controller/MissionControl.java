@@ -21,7 +21,7 @@ public class MissionControl implements EventHandler<MouseEvent> {
     public void handle(MouseEvent mouseEvent) {
         Planeta selectedPlanet = table.getSelectionModel().getSelectedItem();
         if (selectedPlanet != null && mouseEvent.getClickCount() == 2) {
-            Stage stage = new MissionView(selectedPlanet);
+            Stage stage = new MissionView(selectedPlanet.getImePlanete());
             stage.show();
         }
     }
