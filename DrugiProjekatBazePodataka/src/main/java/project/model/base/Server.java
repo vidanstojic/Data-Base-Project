@@ -24,8 +24,8 @@ public class Server {
 
     private Server() {
         this.setPlanets(JDBCUtils.addPlanets());
-        this.setBoughtObjects(JDBCUtils.addBoughtObjects());
-        this.setBoughtTickets(JDBCUtils.addBoughtTickets());
+        this.setBoughtObjects(JDBCUtils.addBoughtObjects(tempUsername));
+        this.setBoughtTickets(JDBCUtils.addBoughtTickets(tempUsername));
     }
 
 

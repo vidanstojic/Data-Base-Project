@@ -46,8 +46,8 @@ public class CartView extends Stage {
     public void refreshTable() {
 
 
-        boughtObjectsTable.setItems(FXCollections.observableArrayList(JDBCUtils.addBoughtObjects()));
-        boughtTicketsTable.setItems(FXCollections.observableArrayList(JDBCUtils.addBoughtTickets()));
+        boughtObjectsTable.setItems(FXCollections.observableArrayList(JDBCUtils.addBoughtObjects(Server.SERVER.getTempUsername())));
+        boughtTicketsTable.setItems(FXCollections.observableArrayList(JDBCUtils.addBoughtTickets(Server.SERVER.getTempUsername())));
         boughtObjectsTable.refresh();
         boughtTicketsTable.refresh();
     }

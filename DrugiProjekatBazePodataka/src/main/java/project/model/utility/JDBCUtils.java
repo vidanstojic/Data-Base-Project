@@ -2,6 +2,7 @@ package project.model.utility;
 
 import lombok.Getter;
 import project.model.*;
+import project.model.base.Server;
 
 import java.sql.*;
 import java.time.LocalDate;
@@ -326,11 +327,12 @@ public class JDBCUtils {
 
     }
 
-    public static List<KupljeniObjekti> addBoughtObjects() {
+    public static List<KupljeniObjekti> addBoughtObjects(String trenutnoRegistrovani) {
         List <KupljeniObjekti> boughtObjects = new ArrayList<>();
-        String query = "SELECT * FROM Registrovanikorisnici r JOIN Kupljeniobjekti k WHERE r.usernameKorisnika = k.usernameKorisnika";
+        String query = "SELECT * FROM Kupljeniobjekti k WHERE k.usernameKorisnika = ? ";
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1, trenutnoRegistrovani);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
 
@@ -345,11 +347,12 @@ public class JDBCUtils {
         }
         return boughtObjects;
     }
-    public static List<KupljeneKarte> addBoughtTickets() {
+    public static List<KupljeneKarte> addBoughtTickets(String trenutnoRegistrovani) {
         List<KupljeneKarte> boughtTickets = new ArrayList<>();
-        String query = "SELECT * FROM Registrovanikorisnici r JOIN Kupljenekarte k WHERE r.usernameKorisnika = k.usernameKorisnikaTicket";
+        String query = "SELECT * FROM Kupljenekarte k WHERE k.usernameKorisnikaTicket = ?";
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1, trenutnoRegistrovani);
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
 
