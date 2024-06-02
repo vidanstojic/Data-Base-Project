@@ -285,7 +285,7 @@ public class JDBCUtils {
         }
     }
     
-    public static void insertBoughtTickets(int idTicket, int idObject, String usernameKorisnika, String selectedStr) {
+    public static void insertBoughtTickets(int idTicket, int idObject, String usernameKorisnika, String selectedStr, LocalDate date) {
 
         if(!(selectedStr.isEmpty()) && selectedStr.equals("Buy for all")) {
             int count = 0;
