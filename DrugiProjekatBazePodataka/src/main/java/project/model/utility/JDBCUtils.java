@@ -359,8 +359,9 @@ public class JDBCUtils {
                 int ticketId = rs.getInt("idPutovanja");
                 String usernameKorisnika = rs.getString("usernameKorisnikaTicket");
                 int kupljeneKarte = rs.getInt("brojKupljenihKarata");
+                LocalDate date = rs.getDate("datumPutovanja").toLocalDate();
 
-                KupljeneKarte kupljeneKarteIns = new KupljeneKarte(ticketId, usernameKorisnika, kupljeneKarte);
+                KupljeneKarte kupljeneKarteIns = new KupljeneKarte(ticketId, usernameKorisnika, kupljeneKarte, date);
                 boughtTickets.add(kupljeneKarteIns);
             }
         } catch (SQLException e) {
