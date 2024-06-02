@@ -41,8 +41,5 @@ public class BuyObjectControl  implements EventHandler<ActionEvent> {
                 }
             });
         }
-//        else {
-//            System.out.println("User chose Cancel or closed the dialog");
-//        }
     }
 }

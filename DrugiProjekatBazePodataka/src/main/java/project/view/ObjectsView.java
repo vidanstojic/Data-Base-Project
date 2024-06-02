@@ -1,17 +1,17 @@
 package project.view;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import lombok.Getter;
+import lombok.Setter;
 import project.controller.BuyObjectControl;
 import project.controller.BuyTicketControl;
 import project.controller.OKControl;
@@ -24,7 +24,8 @@ import project.model.utility.JDBCUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
+@Setter
+@Getter
 public class ObjectsView extends Stage {
 
     private BorderPane root = new BorderPane();
@@ -33,6 +34,9 @@ public class ObjectsView extends Stage {
     private TableView<StambeniObjekat> objectTableView;
     private final TableView<Putovanje> travelTableView;
     private int idObject;
+
+    public static String strStatic;
+
 
     public ObjectsView(String imeplanete) {
         this.setTitle("Objects and Travels Overview");
@@ -64,23 +68,44 @@ public class ObjectsView extends Stage {
             }
         });
 
-
         buyTicket.setOnAction(event -> {
           Putovanje selectedItem = travelTableView.getSelectionModel().getSelectedItem();
             if (selectedItem != null) {
                 int idTicket = selectedItem.getIdPutovanja();
-                new BuyTicketControl(idTicket, idObject).handle(event);
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Bought ticket(s)");
-                alert.setHeaderText("You bought tickets for all passengers");
-                alert.show();
+                Stage comboBoxStage = new Stage();
+                comboBoxStage.setTitle("Select Option");
+
+                ComboBox<String> comboBox = new ComboBox<>();
+                ObservableList<String> options = FXCollections.observableArrayList(JDBCUtils.ticketBuyers(idObject));
+                options.add("Buy for all");
+                options.add("For registered user");
+
+                comboBox.setItems(options);
+
+                VBox comboBoxVBox = new VBox(10, new Label("Choose an option:"), comboBox);
+                comboBoxVBox.setPadding(new Insets(10));
+                comboBoxVBox.setAlignment(Pos.CENTER);
+
+                Scene comboBoxScene = new Scene(comboBoxVBox, 300, 200);
+                comboBoxStage.setScene(comboBoxScene);
+                comboBoxStage.show();
+                comboBox.setVisible(true);
+                comboBox.show();
+                comboBox.setOnAction(e -> {
+                    String selectedOption = comboBox.getSelectionModel().getSelectedItem();
+                    System.out.println("User selected: " + selectedOption);
+                    comboBoxStage.close(); // Zatvara prozor nakon izbora
+                    strStatic = String.copyValueOf(selectedOption.toCharArray());
+                    new BuyTicketControl(idTicket, idObject).handle(event);
+                });
+
             } else {
                 System.out.println("No ticket selected.");
             }
         });
 
 
-        VBox vbox = new VBox(10); // Vertical box with 10px spacing
+        VBox vbox = new VBox(10);
         vbox.getChildren().addAll(tablesBox, buyObject, buyTicket);
         vbox.setPadding(new Insets(10));
         vbox.setAlignment(Pos.CENTER);

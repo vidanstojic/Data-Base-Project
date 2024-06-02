@@ -26,7 +26,6 @@ public class MissionView extends Stage {
     private TableView<Planeta> table;
     private List<Misija> listamisija;
 
-    private int counterForTcMission = 0;
 
     private Planeta izvuciplanetu(String imeplanete){
         Planeta planeta = null;
@@ -40,16 +39,16 @@ public class MissionView extends Stage {
     }
 
 
-    private int[] indexMisija; // Polje za čuvanje indeksa misija
-    private int counterForArrayMission = 0; // Brojač za popunjavanje niza
+    private int[] indexMisija;
+    private int counterForArrayMission = 0;
 
     private void popuniNizMisija() {
-        indexMisija = new int[listamisija.size()]; // Inicijalizacija niza sa veličinom liste misija
+        indexMisija = new int[listamisija.size()];
         for (Misija m : listamisija) {
-            indexMisija[counterForArrayMission] = m.getIdMisije(); // Pretpostavljam da Misija ima getId() metodu
+            indexMisija[counterForArrayMission] = m.getIdMisije();
             counterForArrayMission++;
         }
-        counterForArrayMission = 0; // Resetovanje brojača za eventualne buduće pozive ove metode
+        counterForArrayMission = 0;
     }
 
 

@@ -27,15 +27,12 @@ public class MainView extends Stage {
     public MainView() {
         super.setTitle("Travel to another planet!");
 
-        // Inicijalizacija gornjih elemenata
         initializeTopPanel();
 
-        // Kreiranje layouta za tabelu sa paddingom
         VBox tableContainer = new VBox(planetaTableView);
         tableContainer.setPadding(new Insets(10));
         root.setCenter(tableContainer);
 
-        // Kreiranje scene sa root layoutom
         super.setScene(new Scene(root, 800, 600));
     }
 

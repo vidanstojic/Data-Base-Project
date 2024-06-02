@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import project.model.base.Server;
 import project.model.utility.JDBCUtils;
+import project.view.ObjectsView;
 
 public class BuyTicketControl  implements EventHandler<ActionEvent> {
 
@@ -18,6 +19,7 @@ public class BuyTicketControl  implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        JDBCUtils.insertBoughtTickets(idTicket, idObject, Server.SERVER.getTempUsername());
+        String selected = ObjectsView.strStatic;
+        JDBCUtils.insertBoughtTickets(idTicket, idObject, Server.SERVER.getTempUsername(), selected);
     }
 }

@@ -204,7 +204,7 @@ public class JDBCUtils {
 
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setString(1, imePlaneteArg);  // Postavljanje argumenta u SQL upit
+            stmt.setString(1, imePlaneteArg);
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -225,12 +225,12 @@ public class JDBCUtils {
 
     public static List<Putovanje> addTravel(String imePlanete){
         List<Putovanje> putovanjeList = new ArrayList<>();
-        System.out.println(imePlanete); // Debug output
+        System.out.println(imePlanete);
         String query = "SELECT * FROM Putovanja pt JOIN Planete p ON p.imePlanete = pt.planetaPutovanja WHERE p.imePlanete = ?";
 
         try {
             PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setString(1, imePlanete); // Postavljanje argumenta u SQL upit
+            stmt.setString(1, imePlanete);
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -254,67 +254,20 @@ public class JDBCUtils {
         String insertQuery = "INSERT INTO kupljeniobjekti (kupljeniObjekat, usernameKorisnika) VALUES (?, ?)";
         String updateQuery = "UPDATE Stambeniobjekti SET zakupljen = ? WHERE idObjekta = ?";
         try {
-            connection.setAutoCommit(false); // Početak transakcije
+            connection.setAutoCommit(false);
 
-            // Priprema i izvršavanje upita za umetanje
             PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
             insertStatement.setInt(1, idStambeniObjekat);
             insertStatement.setString(2, usernameKorisnika);
             int rowsInserted = insertStatement.executeUpdate();
             System.out.println(rowsInserted + " row(s) inserted into kupljeniobjekti.");
 
-            // Priprema i izvršavanje upita za ažuriranje
             PreparedStatement updateStatement = connection.prepareStatement(updateQuery);
-            updateStatement.setInt(1, 1); // Postavljanje zakupljen na 1
+            updateStatement.setInt(1, 1);
             updateStatement.setInt(2, idStambeniObjekat);
             int rowsUpdated = updateStatement.executeUpdate();
             System.out.println(rowsUpdated + " row(s) updated in Stambeniobjekti.");
 
-            connection.commit(); // Potvrda transakcije
-        } catch (SQLException e) {
-            try {
-                connection.rollback(); // Poništavanje transakcije u slučaju greške
-            } catch (SQLException rollbackEx) {
-                throw new RuntimeException("Failed to rollback transaction", rollbackEx);
-            }
-            throw new RuntimeException(e);
-        } finally {
-            try {
-                connection.setAutoCommit(true); // Vraćanje na automatski commit mod
-            } catch (SQLException ex) {
-                throw new RuntimeException("Failed to set auto-commit back to true", ex);
-            }
-        }
-    }
-    
-    public static void insertBoughtTickets(int idTicket, int idObject, String usernameKorisnika) {
-
-        int count = 0;
-        System.out.println("count: " + count);
-        //String query = "SELECT COUNT(*) FROM stanovniciplanete st WHERE st.idObjekta = idObjekta";
-        String query = "SELECT COUNT(idStanovnika) FROM stanovniciplanete st WHERE st.idObjekta = ?";
-        try {
-            PreparedStatement stmt = connection.prepareStatement(query);
-            stmt.setInt(1, idObject);
-            ResultSet resultSet = stmt.executeQuery();
-            if (resultSet.next()) {
-                count = resultSet.getInt(1);
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket, brojKupljenihKarata) VALUES (?, ?, ?)";
-        try {
-            connection.setAutoCommit(false);
-            count += 1;
-            PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
-            insertStatement.setInt(1, idTicket);
-            insertStatement.setString(2, usernameKorisnika);
-            insertStatement.setInt(3, count);
-            int rowsInserted = insertStatement.executeUpdate();
-            System.out.println(rowsInserted + " row(s) inserted into kupljenekarte.");
-            System.out.println(count);
             connection.commit();
         } catch (SQLException e) {
             try {
@@ -323,9 +276,73 @@ public class JDBCUtils {
                 throw new RuntimeException("Failed to rollback transaction", rollbackEx);
             }
             throw new RuntimeException(e);
+        } finally {
+            try {
+                connection.setAutoCommit(true);
+            } catch (SQLException ex) {
+                throw new RuntimeException("Failed to set auto-commit back to true", ex);
+            }
         }
-
     }
+    
+    public static void insertBoughtTickets(int idTicket, int idObject, String usernameKorisnika, String selectedStr) {
+
+        if(!(selectedStr.isEmpty()) && selectedStr.equals("Buy for all")) {
+            int count = 0;
+            String query = "SELECT COUNT(idStanovnika) FROM stanovniciplanete st WHERE st.idObjekta = ?";
+            try {
+                PreparedStatement stmt = connection.prepareStatement(query);
+                stmt.setInt(1, idObject);
+                ResultSet resultSet = stmt.executeQuery();
+                if (resultSet.next()) {
+                    count = resultSet.getInt(1);
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+            String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket, brojKupljenihKarata) VALUES (?, ?, ?)";
+            try {
+                connection.setAutoCommit(false);
+                count += 1;
+                PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
+                insertStatement.setInt(1, idTicket);
+                insertStatement.setString(2, usernameKorisnika);
+                insertStatement.setInt(3, count);
+                int rowsInserted = insertStatement.executeUpdate();
+                System.out.println(rowsInserted + " row(s) inserted into kupljenekarte.");
+                System.out.println(count);
+                connection.commit();
+            } catch (SQLException e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackEx) {
+                    throw new RuntimeException("Failed to rollback transaction", rollbackEx);
+                }
+                throw new RuntimeException(e);
+            }
+        }else{
+            String insertQuery = "INSERT INTO kupljenekarte (idPutovanja, usernameKorisnikaTicket, brojKupljenihKarata) VALUES (?, ?, ?)";
+            try {
+                connection.setAutoCommit(false);
+                PreparedStatement insertStatement = connection.prepareStatement(insertQuery);
+                insertStatement.setInt(1, idTicket);
+                insertStatement.setString(2, usernameKorisnika);
+                insertStatement.setInt(3, 1);
+                int rowsInserted = insertStatement.executeUpdate();
+                System.out.println(rowsInserted + " row(s) inserted into kupljenekarte.");
+                connection.commit();
+            } catch (SQLException e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackEx) {
+                    throw new RuntimeException("Failed to rollback transaction", rollbackEx);
+                }
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
 
     public static List<KupljeniObjekti> addBoughtObjects(String trenutnoRegistrovani) {
         List <KupljeniObjekti> boughtObjects = new ArrayList<>();
@@ -367,7 +384,6 @@ public class JDBCUtils {
             throw new RuntimeException(e);
         }
         return boughtTickets;
-
     }
     public static void insertResident(String name, String surname, String planet, String usernameRegister, int idObject){
         String query = "INSERT INTO stanovniciplanete (imeStanovnika, prezimeStanovnika, imePlaneteNaKojojZivi, userNameRegistrovanog, idObjekta) " +
@@ -387,7 +403,25 @@ public class JDBCUtils {
             throw new RuntimeException(e);
         }
     }
-
+    public static List<String> ticketBuyers(int idObject){
+        List<String> buyersList = new ArrayList<>();
+        String query = "SELECT * FROM stanovniciplanete st WHERE st.idObjekta = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setInt(1, idObject);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                String imeStanovnika = rs.getString("imeStanovnika");
+                String prezimeStanovnika = rs.getString("prezimeStanovnika");
+                String punoIme = imeStanovnika + " " + prezimeStanovnika;
+                System.out.println("puno " + punoIme);
+                buyersList.add(punoIme);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return buyersList;
+    }
 
 
 

@@ -17,8 +17,6 @@ import project.model.utility.JDBCUtils;
 
 public class CompanionsView extends Stage {
 
-    private String name;
-    private String userName;
     private String planetName;
     private String userNameRegister;
     private int idObject;
