@@ -23,7 +23,6 @@ public class ObjectsTable extends TableView<StambeniObjekat> {
         idObject.setCellValueFactory(new PropertyValueFactory<>("idObjekta"));
         tcAdress.setCellValueFactory(new PropertyValueFactory<>("adresaObjekta"));
         tcPlanetName.setCellValueFactory(new PropertyValueFactory<>("imePlaneteLokacijeObjekta"));
-      //  this.setOnMouseClicked(new MissionControl(this));
 
         super.getColumns().add(idObject);
         super.getColumns().add(tcAdress);

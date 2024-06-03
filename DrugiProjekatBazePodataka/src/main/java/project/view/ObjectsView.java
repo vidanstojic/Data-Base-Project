@@ -47,7 +47,7 @@ public class ObjectsView extends Stage {
         objectTableView = new ObjectsTable(objects);
         travelTableView = new TravelTable(travels);
 
-        HBox tablesBox = new HBox(10); // Horizontal box with 10px spacing
+        HBox tablesBox = new HBox(10);
         tablesBox.getChildren().addAll(objectTableView, travelTableView);
         tablesBox.setPadding(new Insets(10));
 
@@ -94,7 +94,7 @@ public class ObjectsView extends Stage {
                 comboBox.setOnAction(e -> {
                     String selectedOption = comboBox.getSelectionModel().getSelectedItem();
                     System.out.println("User selected: " + selectedOption);
-                    comboBoxStage.close(); // Zatvara prozor nakon izbora
+                    comboBoxStage.close();
                     strStatic = String.copyValueOf(selectedOption.toCharArray());
                     new BuyTicketControl(idTicket, idObject).handle(event);
                 });

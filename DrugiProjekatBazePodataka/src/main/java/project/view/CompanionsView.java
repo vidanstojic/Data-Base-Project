@@ -53,7 +53,7 @@ public class CompanionsView extends Stage {
         grid.add(hbBtn, 1, 4);
 
         btn.setOnAction(event -> {
-                new OkCompanionControl(firstNameTextField.getText(), lastNameTextField.getText(), planetName, userNameRegister, idObject).handle(event);
+                new OkCompanionControl(firstNameTextField.getText(), lastNameTextField.getText(), this.planetName, this.userNameRegister, this.idObject).handle(event);
                 this.close();
         });
 

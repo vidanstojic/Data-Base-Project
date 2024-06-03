@@ -7,6 +7,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import project.model.base.Server;
 import project.model.utility.JDBCUtils;
 import project.view.MainView;
 
@@ -50,7 +51,7 @@ public class AddUserControl implements EventHandler<ActionEvent> {
         }
 
         JDBCUtils.insertIntoUser(nameStr, surnameStr,dateOfBirthValue, usernameStr, passwordStr);
-
+        Server.SERVER.setTempUsername(usernameStr);
         this.closedStage.close();
         JDBCUtils.addNastanjivFlag();
         Stage mainStage = new MainView();
